@@ -33,6 +33,11 @@ spec:
           value: "True"
         - name: DEBUG
           value: "{{DEBUG}}"
+        - name: SOCIAL_AUTH_ORCID_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: composer
+              key: SOCIAL_AUTH_ORCID_SECRET
         ports:
         - containerPort: 8000
         livenessProbe:
