@@ -395,7 +395,14 @@ SPECTACULAR_SETTINGS = {
 }
 
 SOCIAL_AUTH_ORCID_KEY = "APP-GRRGRZ5EZQLQ6WZT"
-SOCIAL_AUTH_ORCID_SECRET = "a1363a17-22b0-4a99-81fc-a1a86a371251"
+try:
+    # Mounted by CloudHarness from the "composer" k8s secret
+    SOCIAL_AUTH_ORCID_SECRET = get_secret("SOCIAL_AUTH_ORCID_SECRET").strip()
+except Exception:
+    if PRODUCTION:
+        raise RuntimeError("SOCIAL_AUTH_ORCID_SECRET must be set in production!")
+    # Local development: set it in backend/.env (see .env.example)
+    SOCIAL_AUTH_ORCID_SECRET = os.environ.get("SOCIAL_AUTH_ORCID_SECRET", "")
 SOCIAL_AUTH_ORCID_SCOPE = ["openid"]
 
 SOCIAL_AUTH_AUTHENTICATION_BACKENDS = ("social_core.backends.orcid.ORCIDOAuth2",)
